@@ -1,9 +1,5 @@
 
-Feature: Xopay Login
-
-  As a registered Xopay user
-  I want to log in to the application
-  So that I can access my dashboard
+Feature: Xopay Existing User Login
 
   Scenario: Successful login with valid credentials and OTP
 
@@ -19,6 +15,8 @@ Feature: Xopay Login
 
     When the user enters the valid OTP
     And the user clicks the OTP Verify button
+    Then the Security PIN screen should be displayed
+    When the user enters the valid MPIN
     Then the Home screen should be displayed
 
 

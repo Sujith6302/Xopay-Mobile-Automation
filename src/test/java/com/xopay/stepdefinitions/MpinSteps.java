@@ -1,49 +1,43 @@
-
 package com.xopay.stepdefinitions;
 
-import io.cucumber.java.en.Given;
-import io.cucumber.java.en.When;
+import com.xopay.pages.authentication.MpinPage;
+import com.xopay.utils.ConfigReader;
+
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import org.junit.jupiter.api.Assertions;
 
 public class MpinSteps {
 
-    @Given("the MPIN screen is displayed")
-    public void mpinScreenIsDisplayed() {
-        System.out.println("MPIN screen displayed");
+    private MpinPage mpinPage;
+
+    private MpinPage getMpinPage() {
+        if (mpinPage == null) {
+            mpinPage = new MpinPage();
+        }
+        return mpinPage;
     }
 
-    @When("I enter a valid MPIN")
-    public void enterValidMpin() {
-        System.out.println("Enter valid test MPIN");
+    @Then("the Security PIN screen should be displayed")
+    public void verifySecurityPinScreen() {
+        Assertions.assertTrue(
+                getMpinPage().isSecurityPinScreenDisplayed(),
+                "Security PIN screen is not displayed"
+        );
     }
 
-    @When("I enter an invalid MPIN")
-    public void enterInvalidMpin() {
-        System.out.println("Enter invalid test MPIN");
-    }
-
-    @When("I tap the MPIN Verify button")
-    public void tapMpinVerifyButton() {
-        System.out.println("Tap MPIN Verify button");
-    }
-
-    @Then("I should see the Xopay dashboard")
-    public void verifyDashboard() {
-        System.out.println("Verify Xopay dashboard");
-    }
-
-    @Then("I should see an MPIN validation error")
-    public void verifyMpinError() {
-        System.out.println("Verify MPIN validation error");
-    }
-
-    @When("I submit without entering an MPIN")
-    public void submitEmptyMpin() {
-        System.out.println("Submit empty MPIN");
-    }
-
-    @Then("I should see an MPIN required message")
-    public void verifyMpinRequiredMessage() {
-        System.out.println("Verify MPIN required message");
+    @When("the user enters the valid MPIN")
+    public void enterMpin() {
+        String mpin = System.getProperty("test.mpin");
+        if (mpin == null || mpin.isBlank()) {
+            mpin = ConfigReader.getProperty("test.mpin");
+        }
+        if (mpin == null || mpin.isBlank()) {
+            throw new IllegalStateException(
+                    "6-digit MPIN is not configured. Pass -Dtest.mpin=<6-digits> or set test.mpin in config.properties"
+            );
+        }
+        getMpinPage().enterMpin(mpin.trim());
     }
 }

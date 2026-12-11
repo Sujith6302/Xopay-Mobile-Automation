@@ -1,31 +1,39 @@
-
 package com.xopay.stepdefinitions;
 
+import com.xopay.driver.DriverFactory;
 import com.xopay.pages.onboarding.OnboardingPage;
+
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
-import io.cucumber.java.en.Then;
+
+import org.junit.jupiter.api.Assertions;
 
 public class OnboardingSteps {
 
     private OnboardingPage onboardingPage;
 
-    @Given("the Xopay application is launched")
-    public void xopayApplicationIsLaunched() {
-        onboardingPage = new OnboardingPage();
+    private OnboardingPage getOnboardingPage() {
+        if (onboardingPage == null) {
+            onboardingPage = new OnboardingPage();
+        }
+        return onboardingPage;
     }
 
-    @When("I complete the onboarding screens")
-    public void completeOnboardingScreens() {
-
-        onboardingPage.clickNext();
-        onboardingPage.clickNext();
-        onboardingPage.clickGetStarted();
+    @Given("the user launches the Xopay application")
+    public void launchXopayApplication() {
+        Assertions.assertNotNull(
+                DriverFactory.getDriver(),
+                "Appium driver was not initialized"
+        );
     }
 
-    @Then("I should see the login screen")
-    public void verifyLoginScreen() {
+    @When("the user clicks the Next button")
+    public void clickNextButton() {
+        getOnboardingPage().clickNext();
+    }
 
-        System.out.println("Onboarding completed.");
+    @When("the user clicks the Get Started button")
+    public void clickGetStartedButton() {
+        getOnboardingPage().clickGetStarted();
     }
 }

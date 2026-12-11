@@ -4,7 +4,7 @@ package com.xopay.driver;
 import com.xopay.utils.ConfigReader;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
-import java.net.URL;
+import java.net.URI;
 import java.time.Duration;
 
 public class DriverFactory {
@@ -49,6 +49,8 @@ public class DriverFactory {
                 )
         );
 
+        options.setAutoGrantPermissions(true);
+
         options.setNewCommandTimeout(
                 Duration.ofSeconds(
                         Long.parseLong(
@@ -59,7 +61,7 @@ public class DriverFactory {
 
         // Connect to Appium server
         driver = new AndroidDriver(
-                new URL(ConfigReader.getProperty("appium.server.url")),
+                URI.create(ConfigReader.getProperty("appium.server.url")).toURL(),
                 options
         );
 

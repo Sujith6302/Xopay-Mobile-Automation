@@ -10,12 +10,11 @@ public class ConfigReader {
 
     // Load configuration file
     static {
-        try {
-            properties = new Properties();
+        try (InputStream input = ConfigReader.class
+                .getClassLoader()
+                .getResourceAsStream("config/config.properties")) {
 
-            InputStream input = ConfigReader.class
-                    .getClassLoader()
-                    .getResourceAsStream("config/config.properties");
+            properties = new Properties();
 
             if (input == null) {
                 throw new RuntimeException(
@@ -24,7 +23,6 @@ public class ConfigReader {
             }
 
             properties.load(input);
-            input.close();
 
             System.out.println("Configuration loaded successfully!");
 
