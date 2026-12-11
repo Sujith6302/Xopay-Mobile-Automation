@@ -42,4 +42,35 @@ public class LoginSteps {
     public void clickSignIn() {
         getLoginPage().clickSignIn();
     }
+
+    @When("the user enters the invalid mobile number")
+    public void theUserEntersInvalidMobileNumber() {
+        getLoginPage().enterInvalidMobileNumber();
+    }
+
+    @When("the user enters the invalid password")
+    public void theUserEntersInvalidPassword() {
+        getLoginPage().enterInvalidPassword();
+    }
+
+    @Then("the invalid credentials error message should be displayed")
+    public void theInvalidCredentialsErrorMessageShouldBeDisplayed() {
+        Assertions.assertTrue(
+                getLoginPage().isInvalidCredentialsMessageDisplayed(),
+                "Invalid credentials error message was not displayed"
+        );
+    }
+
+    @When("the user clicks the Forgot Password link")
+    public void clickForgotPasswordLink() {
+        getLoginPage().clickForgotPassword();
+    }
+
+    @Then("the Forgot Password screen should be displayed")
+    public void verifyForgotPasswordScreenDisplayed() {
+        Assertions.assertTrue(
+                getLoginPage().isForgotPasswordScreenDisplayed(),
+                "Forgot Password screen is not displayed"
+        );
+    }
 }
